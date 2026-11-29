@@ -2,7 +2,15 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#151411">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Dezember">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
 <title>Nachhaltiger Dezember</title>
 <meta name="description" content="Lernblatt: Weihnachten und Silvester nachhaltig feiern">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -16,11 +24,11 @@
   --serif:"Fraunces",Georgia,serif;--sans:"Instrument Sans",system-ui,sans-serif;--hand:"Caveat",cursive;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{height:100%;background:#151411;overflow:hidden}
+html,body{height:100%;background:#151411;overflow:hidden;overscroll-behavior:none;touch-action:manipulation;-webkit-tap-highlight-color:transparent;-webkit-text-size-adjust:100%}
 body{font-family:var(--sans);color:var(--ink);-webkit-font-smoothing:antialiased;user-select:none}
 body.idle{cursor:none}
-#viewport{position:fixed;inset:0;display:grid;place-items:center}
-#stage{position:relative;width:1333px;height:750px;flex:none;overflow:hidden;background:#151411}
+#viewport{position:fixed;inset:0;display:grid;place-items:center;height:100dvh}
+#stage{position:absolute;left:50%;top:50%;width:1333px;height:750px;overflow:hidden;background:#151411;transform-origin:50% 50%}
 img{display:block}
 
 /* Papierkorn über allem */
@@ -79,7 +87,7 @@ svg.draw path{fill:none;stroke:var(--c,var(--red));stroke-width:var(--w,3.2);str
 .pol{position:absolute;translate:calc(var(--mx,0) * var(--z,1) * 14px) calc(var(--my,0) * var(--z,1) * 10px);transition:translate .6s var(--ease)}
 .pol .in{background:#fff;padding:11px 11px 46px;box-shadow:0 1px 1px #0002,0 14px 34px -10px #0005;rotate:var(--r,0deg);opacity:0;position:relative;
   transition:rotate .5s var(--spring),scale .5s var(--spring)}
-.pol:hover .in{rotate:0deg;scale:1.06;z-index:9}
+@media (hover:hover){.pol:hover .in{rotate:0deg;scale:1.06;z-index:9}}
 .pol img{width:100%;height:var(--h,220px);object-fit:cover;filter:saturate(.92) contrast(1.03)}
 .pol .cap{position:absolute;left:12px;right:12px;bottom:9px;font-family:var(--hand);font-size:23px;font-weight:600;color:#2a2925;line-height:1;text-align:center}
 .pol .in::before{content:"";position:absolute;width:96px;height:28px;left:50%;top:-14px;margin-left:-48px;background:#f3e9c8c7;rotate:var(--tr,-4deg);
@@ -155,7 +163,7 @@ svg.draw path{fill:none;stroke:var(--c,var(--red));stroke-width:var(--w,3.2);str
 .note p{font-family:var(--hand);font-size:42px;font-weight:700;line-height:1.02;margin-top:22px}
 .note::before{content:"";position:absolute;left:50%;top:-12px;width:110px;height:30px;margin-left:-55px;background:#ffffff8c;rotate:2deg}
 .active .note{animation:stick 1s var(--spring) var(--d) forwards}
-.note:hover{animation:none!important;opacity:1;transform:rotate(-2deg) scale(1.04);transition:transform .4s var(--spring)}
+@media (hover:hover){.note:hover{animation:none!important;opacity:1;transform:rotate(-2deg) scale(1.04);transition:transform .4s var(--spring)}}
 @keyframes stick{0%{opacity:0;transform:perspective(800px) rotateX(-75deg) translateY(-60px)}40%{opacity:1}100%{opacity:1;transform:none}}
 #s6 canvas{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:5}
 
@@ -166,7 +174,7 @@ svg.draw path{fill:none;stroke:var(--c,var(--red));stroke-width:var(--w,3.2);str
 .credits a{color:inherit}
 
 /* ── Steuerung ── */
-#ui{position:fixed;left:0;right:0;bottom:16px;display:flex;justify-content:center;align-items:center;gap:12px;z-index:60;transition:opacity .5s}
+#ui{position:fixed;left:0;right:0;bottom:calc(14px + env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:12px;z-index:60;transition:opacity .5s}
 body.idle #ui,body.idle #fs{opacity:0;pointer-events:none}
 .dots{display:flex;gap:7px;padding:10px 13px;border-radius:99px;background:#1C1B19e6;backdrop-filter:blur(8px)}
 .dots button{width:8px;height:8px;border-radius:99px;border:0;background:#ffffff4d;cursor:pointer;transition:width .5s var(--ease),background .5s}
@@ -174,7 +182,7 @@ body.idle #ui,body.idle #fs{opacity:0;pointer-events:none}
 .nav,#fs{border:0;background:#1C1B19e6;color:#F7F5F0;cursor:pointer;backdrop-filter:blur(8px);transition:opacity .5s,background .3s}
 .nav{width:38px;height:38px;border-radius:50%;font-size:17px}
 .nav:hover,#fs:hover{background:var(--fir)}
-#fs{position:fixed;top:16px;right:16px;z-index:60;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:99px;font:600 14px var(--sans)}
+#fs{position:fixed;top:calc(14px + env(safe-area-inset-top));right:calc(14px + env(safe-area-inset-right));z-index:60;display:flex;align-items:center;gap:8px;padding:10px 16px;border-radius:99px;font:600 14px var(--sans)}
 #fs svg{width:15px;height:15px}
 #hint{position:fixed;left:50%;top:50%;translate:-50% -50%;z-index:70;background:var(--paper);color:var(--ink);rotate:-1.5deg;
   padding:30px 38px 28px;text-align:center;line-height:1.6;font-size:15px;box-shadow:0 30px 60px -20px #000a;transition:opacity .5s,scale .5s}
@@ -182,6 +190,15 @@ body.idle #ui,body.idle #fs{opacity:0;pointer-events:none}
 #hint button{margin-top:18px;padding:12px 26px;border-radius:99px;border:0;background:var(--ink);color:var(--paper);font:600 15px var(--sans);cursor:pointer}
 #hint button:hover{background:var(--fir)}
 #hint.gone{opacity:0;scale:.9;pointer-events:none}
+#rotate{position:fixed;inset:0;z-index:80;display:none;flex-direction:column;align-items:center;justify-content:center;gap:18px;background:#151411f2;color:#F7F5F0;
+  font:600 18px var(--sans);text-align:center;padding:30px}
+#rotate svg{width:70px;height:70px;animation:turn 2.2s var(--ease) infinite}
+@keyframes turn{0%,20%{rotate:0deg}60%,100%{rotate:-90deg}}
+#rotate small{font-weight:400;opacity:.7;font-size:14px}
+@media (orientation:portrait) and (max-width:900px){body:not(.portrait-ok) #rotate{display:flex}}
+.touch-only{display:none}.touch .touch-only{display:inline}.touch .desk-only{display:none}
+#hint .ios{display:none;font-size:13.5px;margin-top:14px;color:var(--soft);line-height:1.45}
+.ios-device #hint .ios{display:block}
 kbd{font-family:inherit;border:1.5px solid #0003;border-bottom-width:3px;border-radius:5px;padding:0 6px;font-size:13px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-delay:0ms!important;transition-duration:.01ms!important}}
 </style>
@@ -306,7 +323,9 @@ kbd{font-family:inherit;border:1.5px solid #0003;border-bottom-width:3px;border-
 
 <button id="fs" aria-label="Vollbild"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg><span>Vollbild</span></button>
 <div id="ui"><button class="nav" id="prev" aria-label="Zurück">←</button><div class="dots" id="dots"></div><button class="nav" id="next" aria-label="Weiter">→</button></div>
-<div id="hint"><b>Nachhaltiger Dezember</b>Weiter mit <kbd>→</kbd> <kbd>Leertaste</kbd>, Klick oder Wischen<br>Vollbild mit <kbd>F</kbd><br><button id="start">Im Vollbild starten</button></div>
+<div id="hint"><b>Nachhaltiger Dezember</b><span class="desk-only">Weiter mit <kbd>→</kbd> <kbd>Leertaste</kbd> oder Klick<br>Vollbild mit <kbd>F</kbd></span><span class="touch-only">Tippen = weiter · nach links wischen = zurück</span><br><button id="start">Im Vollbild starten</button>
+  <div class="ios">iPhone: Für echtes Vollbild unten auf <b style="display:inline;font:inherit;font-weight:700">Teilen ⬆︎</b> → <b style="display:inline;font:inherit;font-weight:700">„Zum Home-Bildschirm“</b> und die Präsentation von dort öffnen.</div></div>
+<div id="rotate"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="7" y="2.5" width="10" height="19" rx="2"/><path d="M11 18.5h2"/></svg>Bitte drehen – die Präsentation ist im Querformat.<small>Einfach das Gerät quer halten.</small></div>
 
 <script>
 const slides = [...document.querySelectorAll('.slide')];
@@ -318,7 +337,7 @@ document.querySelectorAll('#s4 .big').forEach(el => {
 });
 slides.forEach((_, i) => { const b = document.createElement('button'); b.setAttribute('aria-label', 'Folie ' + (i + 1)); b.onclick = e => { e.stopPropagation(); go(i); }; dots.appendChild(b); });
 
-function fit() { stage.style.transform = `scale(${Math.min(innerWidth / 1333, innerHeight / 750)})`; }
+function fit() { const w = visualViewport?.width || innerWidth, h = visualViewport?.height || innerHeight; stage.style.transform = `translate(-50%,-50%) scale(${Math.min(w / 1333, h / 750)})`; }
 addEventListener('resize', fit); fit();
 
 function go(n, instant) {
@@ -415,13 +434,33 @@ function stopFx(sl) { cancelAnimationFrame(run.get(sl)); run.delete(sl); const c
 /* ── Steuerung ── */
 const fsBtn = document.getElementById('fs'), hint = document.getElementById('hint');
 const restart = () => { const n = cur; slides[n].classList.remove('active'); stopFx(slides[n]); cur = -1; lock = false; requestAnimationFrame(() => go(n, true)); };
+const fsEl = () => document.fullscreenElement || document.webkitFullscreenElement;
+const canFs = !!(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
+const standalone = matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches || navigator.standalone;
+const isIOS = /iP(hone|od)/.test(navigator.userAgent);
+if (matchMedia('(pointer: coarse)').matches) document.body.classList.add('touch');
+if (isIOS && !standalone) document.body.classList.add('ios-device');
+if (!canFs || standalone) { fsBtn.style.display = 'none'; document.getElementById('start').textContent = 'Präsentation starten'; }
 function toggleFs() {
   const d = document.documentElement;
-  if (!document.fullscreenElement) (d.requestFullscreen || d.webkitRequestFullscreen)?.call(d); else document.exitFullscreen?.();
+  try {
+    if (!fsEl()) { const r = (d.requestFullscreen || d.webkitRequestFullscreen)?.call(d, { navigationUI: 'hide' }); r?.catch?.(() => {}); }
+    else (document.exitFullscreen || document.webkitExitFullscreen)?.call(document);
+  } catch (e) {}
+  wake();
 }
-document.addEventListener('fullscreenchange', () => { fsBtn.querySelector('span').textContent = document.fullscreenElement ? 'Beenden' : 'Vollbild'; setTimeout(fit, 60); });
+['fullscreenchange', 'webkitfullscreenchange'].forEach(ev => document.addEventListener(ev, () => {
+  fsBtn.querySelector('span').textContent = fsEl() ? 'Beenden' : 'Vollbild'; setTimeout(fit, 60); setTimeout(fit, 400);
+  if (fsEl()) screen.orientation?.lock?.('landscape').catch(() => {});
+}));
+// Bildschirm bleibt an, solange präsentiert wird
+let lockObj = null;
+async function wake() { try { if ('wakeLock' in navigator && !lockObj) { lockObj = await navigator.wakeLock.request('screen'); lockObj.addEventListener('release', () => lockObj = null); } } catch (e) {} }
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && document.body.dataset.started) wake(); });
+addEventListener('orientationchange', () => { setTimeout(fit, 150); setTimeout(fit, 600); });
+visualViewport?.addEventListener('resize', fit);
 fsBtn.onclick = e => { e.stopPropagation(); toggleFs(); };
-document.getElementById('start').onclick = e => { e.stopPropagation(); hint.classList.add('gone'); toggleFs(); setTimeout(restart, 250); };
+document.getElementById('start').onclick = e => { e.stopPropagation(); hint.classList.add('gone'); document.body.dataset.started = 1; if (canFs && !standalone) toggleFs(); else wake(); setTimeout(restart, 250); };
 document.getElementById('next').onclick = e => { e.stopPropagation(); go(cur + 1); };
 document.getElementById('prev').onclick = e => { e.stopPropagation(); go(cur - 1); };
 addEventListener('keydown', e => {
@@ -433,12 +472,20 @@ addEventListener('keydown', e => {
   else if (e.key.toLowerCase() === 'r') restart();
 });
 document.getElementById('viewport').addEventListener('click', e => {
+  if (Date.now() - swiped < 500) return;
   if (!hint.classList.contains('gone')) { hint.classList.add('gone'); restart(); return; }
   go(e.clientX < innerWidth * .3 ? cur - 1 : cur + 1);
 });
-let tx = null;
-addEventListener('touchstart', e => tx = e.touches[0].clientX, { passive: true });
-addEventListener('touchend', e => { if (tx == null) return; const dx = e.changedTouches[0].clientX - tx; if (Math.abs(dx) > 50) go(cur + (dx < 0 ? 1 : -1)); tx = null; });
+let tx = null, ty = null, swiped = 0;
+addEventListener('touchstart', e => { tx = e.touches[0].clientX; ty = e.touches[0].clientY; }, { passive: true });
+addEventListener('touchend', e => {
+  if (tx == null) return;
+  const dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+  if (Math.abs(dx) > 45 && Math.abs(dx) > Math.abs(dy)) { swiped = Date.now(); hint.classList.add('gone'); go(cur + (dx < 0 ? 1 : -1)); }
+  tx = null;
+});
+addEventListener('touchmove', e => { if (e.touches.length === 1) e.preventDefault(); }, { passive: false });
+document.addEventListener('gesturestart', e => e.preventDefault());
 let idle = setTimeout(() => document.body.classList.add('idle'), 3500);
 addEventListener('mousemove', () => { document.body.classList.remove('idle'); clearTimeout(idle); idle = setTimeout(() => document.body.classList.add('idle'), 2500); });
 
