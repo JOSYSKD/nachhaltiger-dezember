@@ -104,9 +104,9 @@ svg.draw path{fill:none;stroke:var(--c,var(--red));stroke-width:var(--w,3.2);str
 @keyframes stamp{0%{opacity:0;transform:scale(2.6)}80%{opacity:.9;transform:scale(.94)}100%{opacity:.85;transform:scale(1)}}
 
 /* ── Folie 1 ── */
-#s1 h1{position:absolute;left:84px;top:150px;font-family:var(--serif);font-weight:800;font-size:118px;line-height:.92;letter-spacing:-.03em;font-variation-settings:"opsz" 144}
-#s1 h1 em{font-style:italic;font-weight:500;color:var(--fir)}
-#s1 .lead{position:absolute;left:88px;top:432px;width:520px;font-size:20px}
+#s1 h1,#s0 h1{position:absolute;left:84px;top:150px;font-family:var(--serif);font-weight:800;font-size:118px;line-height:.92;letter-spacing:-.03em;font-variation-settings:"opsz" 144}
+#s1 h1 em,#s0 h1 em{font-style:italic;font-weight:500;color:var(--fir)}
+#s1 .lead,#s0 .lead{position:absolute;left:88px;top:432px;width:520px;font-size:20px}
 
 /* ── Folie 2 ── */
 .list{position:absolute;left:84px;top:250px;width:620px;list-style:none}
@@ -221,6 +221,46 @@ kbd{font-family:inherit;border:1.5px solid #0003;border-bottom-width:3px;border-
 <body>
 <div id="viewport"><div id="stage">
 
+<!-- ═════ 0 News vom AK Future ═════ -->
+<section class="slide" id="s0">
+  <div class="stamp" style="left:88px;top:84px;--d:1700ms">Neuigkeiten</div>
+  <h1><span class="mask"><span style="--d:250ms">News vom</span></span><span class="mask"><span style="--d:420ms"><em>AK Future</em></span></span></h1>
+  <svg class="draw" viewBox="0 0 400 30" style="left:88px;top:368px;width:440px;height:30px;--d:1300ms;--w:4.5;--c:var(--fir)" preserveAspectRatio="none"><path pathLength="1" d="M4 16 C 80 24, 160 8, 240 15 S 350 20, 396 12"/></svg>
+  <p class="lead a" style="--d:1100ms">Zwei Aktionen von unserem Arbeitskreis – schaut vorbei und macht mit!</p>
+  <div class="abs hand a" style="left:92px;top:575px;font-size:34px;color:var(--red);rotate:-3deg;--d:2600ms;--fx:fade">Lust mitzumachen? Kommt zum AK Future!</div>
+  <svg class="draw" viewBox="0 0 150 80" style="left:600px;top:500px;width:150px;height:80px;--d:2900ms"><path pathLength="1" d="M6 74 C 40 70, 95 58, 140 12"/><path pathLength="1" d="M118 14 L 141 10 L 138 34"/></svg>
+  <div class="pol" style="left:780px;top:70px;width:250px;--r:-5deg;--z:1.3;--d:600ms;--h:340px"><div class="in"><img src="img/plakat-bastelaktion.jpg" alt="Plakat Bastelaktion" style="object-position:top"><span class="cap">Bastelaktion: Upcycling</span></div></div>
+  <div class="pol" style="left:1030px;top:200px;width:250px;--r:4deg;--z:.9;--d:900ms;--h:340px;--tr:5deg"><div class="in"><img src="img/plakat-fahrrad.jpg" alt="Plakat Fahrrad-Workshop" style="object-position:top"><span class="cap">Fahrrad-Workshop</span></div></div>
+</section>
+
+<!-- ═════ 7 Plakat Bastelaktion ═════ -->
+<section class="slide" id="s8">
+  <div class="abs tag a" style="left:86px;top:70px;--d:150ms;--fx:fade">AK Future</div>
+  <h2 class="abs" style="left:84px;top:110px;width:720px"><span class="mask"><span style="--d:200ms">Basteln mit <em>Upcycling</em></span></span></h2>
+  <ul class="facts">
+    <li style="--d:500ms"><span class="k">Wann?</span><span>23.12.26<small>während der Weihnachtsaktion der SMV</small></span></li>
+    <li style="--d:650ms"><span class="k">Wo?</span><span>1. Stock Altbau<small>verschiedene Räume – siehe Ausschilderung</small></span></li>
+    <li style="--d:800ms"><span class="k">Was?</span><span>Nachhaltige Geschenke &amp; <span class="mark" style="--md:2200ms">Weihnachtsschmuck selbst machen</span></span></li>
+    <li style="--d:950ms"><span class="k">Mitbringen</span><span>Schere, Kleber, Bleistift, langes Lineal, Wollreste, Häkelnadeln</span></li>
+  </ul>
+  <div class="abs hand a" style="left:90px;top:640px;font-size:30px;color:var(--fir);rotate:-2deg;--d:2600ms;--fx:fade">eine Aktion vom AK Future – wir freuen uns auf euch!</div>
+  <div class="poster" style="left:828px;--r:3deg;--d:600ms"><div class="in"><img src="img/plakat-bastelaktion.jpg" alt="Plakat: Bastelaktion des AK Future – Upcycling"></div></div>
+</section>
+
+<!-- ═════ 8 Plakat Fahrrad-Workshop ═════ -->
+<section class="slide" id="s9">
+  <div class="abs tag a" style="left:86px;top:70px;--d:150ms;--fx:fade">AK Future</div>
+  <h2 class="abs" style="left:84px;top:110px;width:720px"><span class="mask"><span style="--d:200ms">Lieber <em>reparieren</em></span></span></h2>
+  <ul class="facts">
+    <li style="--d:500ms"><span class="k">Wann?</span><span><span class="mark" style="--md:1900ms">Ab jetzt regelmäßige Treffen</span><small>Start: Mittwoch, 09.12.26</small></span></li>
+    <li style="--d:650ms"><span class="k">Wo?</span><span>Am Vordach des unteren Pausenhofs</span></li>
+    <li style="--d:800ms"><span class="k">Was?</span><span>Eigenes Rad mitbringen und <span class="mark" style="--md:2200ms">einfache Reparaturen lernen</span><small>oder einfach mal vorbeischauen</small></span></li>
+    <li style="--d:950ms"><span class="k">Anmeldung</span><span>Via Teams bei Herrn Spießl oder Herrn Held</span></li>
+  </ul>
+  <div class="abs hand a" style="left:90px;top:640px;font-size:30px;color:var(--fir);rotate:-2deg;--d:2600ms;--fx:fade">eine Aktion vom AK Future – fit für die Straße!</div>
+  <div class="poster" style="left:818px;--r:-2.5deg;--d:600ms"><div class="in"><img src="img/plakat-fahrrad.jpg" alt="Plakat: SGF Fahrrad-Workshop"></div></div>
+</section>
+
 <!-- ═════ 1 Titel ═════ -->
 <section class="slide" id="s1">
   <div class="stamp" style="left:88px;top:84px;--d:1900ms">Lernblatt</div>
@@ -313,34 +353,6 @@ kbd{font-family:inherit;border:1.5px solid #0003;border-bottom-width:3px;border-
   <div class="note" style="left:910px;top:262px;background:#F9C4B8;--r:-1.5deg;--d:1300ms"><div class="num">3</div><p>Zusammen erleben statt selbst knallen</p></div>
   <p class="abs a" style="left:86px;top:640px;font-family:var(--serif);font-style:italic;font-size:24px;--d:2100ms">Nachhaltig feiern heißt nicht verzichten – <span class="mark" style="--md:2800ms">sondern bewusster genießen.</span></p>
   <canvas></canvas>
-</section>
-
-<!-- ═════ 7 Plakat Bastelaktion ═════ -->
-<section class="slide" id="s8">
-  <div class="abs tag a" style="left:86px;top:70px;--d:150ms;--fx:fade">Mitmachen!</div>
-  <h2 class="abs" style="left:84px;top:110px;width:720px"><span class="mask"><span style="--d:200ms">Basteln mit <em>Upcycling</em></span></span></h2>
-  <ul class="facts">
-    <li style="--d:500ms"><span class="k">Wann?</span><span>23.12.26<small>während der Weihnachtsaktion der SMV</small></span></li>
-    <li style="--d:650ms"><span class="k">Wo?</span><span>1. Stock Altbau<small>verschiedene Räume – siehe Ausschilderung</small></span></li>
-    <li style="--d:800ms"><span class="k">Was?</span><span>Nachhaltige Geschenke &amp; <span class="mark" style="--md:2200ms">Weihnachtsschmuck selbst machen</span></span></li>
-    <li style="--d:950ms"><span class="k">Mitbringen</span><span>Schere, Kleber, Bleistift, langes Lineal, Wollreste, Häkelnadeln</span></li>
-  </ul>
-  <div class="abs hand a" style="left:90px;top:640px;font-size:30px;color:var(--fir);rotate:-2deg;--d:2600ms;--fx:fade">vom AK Future – wir freuen uns auf euch!</div>
-  <div class="poster" style="left:828px;--r:3deg;--d:600ms"><div class="in"><img src="img/plakat-bastelaktion.jpg" alt="Plakat: Bastelaktion des AK Future – Upcycling"></div></div>
-</section>
-
-<!-- ═════ 8 Plakat Fahrrad-Workshop ═════ -->
-<section class="slide" id="s9">
-  <div class="abs tag a" style="left:86px;top:70px;--d:150ms;--fx:fade">Mitmachen!</div>
-  <h2 class="abs" style="left:84px;top:110px;width:720px"><span class="mask"><span style="--d:200ms">Lieber <em>reparieren</em></span></span></h2>
-  <ul class="facts">
-    <li style="--d:500ms"><span class="k">Wann?</span><span>Mittwoch, 09.12.26<small>13:30 bis ca. 14:30 Uhr</small></span></li>
-    <li style="--d:650ms"><span class="k">Wo?</span><span>Am Vordach des unteren Pausenhofs</span></li>
-    <li style="--d:800ms"><span class="k">Was?</span><span>Eigenes Rad mitbringen und <span class="mark" style="--md:2200ms">einfache Reparaturen lernen</span><small>oder einfach mal vorbeischauen</small></span></li>
-    <li style="--d:950ms"><span class="k">Anmeldung</span><span>Via Teams bei Herrn Spießl oder Herrn Held</span></li>
-  </ul>
-  <div class="abs hand a" style="left:90px;top:640px;font-size:30px;color:var(--fir);rotate:-2deg;--d:2600ms;--fx:fade">SGF Fahrrad-Workshop – fit für die Straße!</div>
-  <div class="poster" style="left:818px;--r:-2.5deg;--d:600ms"><div class="in"><img src="img/plakat-fahrrad.jpg" alt="Plakat: SGF Fahrrad-Workshop"></div></div>
 </section>
 
 <!-- ═════ 9 Bildnachweis ═════ -->
